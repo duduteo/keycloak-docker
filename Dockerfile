@@ -1,4 +1,4 @@
-# Keycloak 26 com os temas travel4tech, keywind e viajis e os providers Apple e Discord.
+# Keycloak 26 com os temas travel4tech, keywind, viajis e oscar e os providers Apple e Discord.
 # Cluster (se houver mais de uma réplica): JDBC_PING nativo (KC_CACHE_STACK=jdbc-ping), usa o datasource do Keycloak.
 # Módulo Viajis (escolher o segundo fator): compila-se contra as bibliotecas do próprio Keycloak, da mesma versão da imagem.
 FROM eclipse-temurin:21-jdk AS provider-build
@@ -19,6 +19,7 @@ COPY --from=provider-build --chown=keycloak:keycloak /out/viajis-segundo-fator.j
 COPY /theme/keywind /opt/keycloak/themes/keywind
 COPY /theme/travel4tech /opt/keycloak/themes/travel4tech
 COPY /theme/viajis /opt/keycloak/themes/viajis
+COPY /theme/oscar /opt/keycloak/themes/oscar
 
 # Fixa os mtimes dos providers antes do build para o --optimized não achar que mudaram (keycloak#41268).
 RUN find /opt/keycloak/providers -type f -exec touch -a -m --date=@0 {} + \

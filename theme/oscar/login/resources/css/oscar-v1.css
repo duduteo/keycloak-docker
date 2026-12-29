@@ -1,0 +1,107 @@
+/* Identidade de www.solucaoperfeita.pt: DM Sans, Playfair Display, dourado sobre quase preto, fundo creme. */
+@font-face { font-family: "DM Sans"; font-weight: 400 700; font-display: swap; src: url(../fonts/dm-sans-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "DM Sans"; font-weight: 400 700; font-display: swap; src: url(../fonts/dm-sans-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+@font-face { font-family: "Playfair Display"; font-weight: 400 700; font-display: swap; src: url(../fonts/playfair-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Playfair Display"; font-weight: 400 700; font-display: swap; src: url(../fonts/playfair-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400 500; font-display: swap; src: url(../fonts/playfair-italic-latin.woff2) format("woff2"); }
+
+:root {
+  --sp-gold: #c9a84c;
+  --sp-gold-light: #dbbe68;
+  --sp-gold-ink: #876e29;
+  --sp-night: #0a0a0a;
+  --sp-ink: #111111;
+  --sp-muted: #555555;
+  --sp-cream: #f7f6f3;
+  --sp-line: #dddddd;
+  --sp-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sp-serif: "Playfair Display", Georgia, serif;
+  --sp-ring: 0 0 0 3px rgba(201, 168, 76, 0.35);
+  --sp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.oscar-login, html.oscar-login body { margin: 0; min-height: 100vh; background: var(--sp-cream); color: var(--sp-ink);
+  font-family: var(--sp-sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.oscar-login *, .oscar-login *::before, .oscar-login *::after { box-sizing: border-box; }
+
+.sp-grid { display: grid; min-height: 100vh; grid-template-columns: 1fr; }
+@media (min-width: 1024px) { .sp-grid { grid-template-columns: minmax(28rem, 5fr) 7fr; } }
+.sp-left { display: flex; flex-direction: column; min-height: 100vh; padding: 1.5rem 1.25rem; }
+@media (min-width: 640px) { .sp-left { padding: 2.25rem 3rem; } }
+.sp-logo { display: block; height: 3rem; width: auto; }
+.sp-form-area { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2.5rem 0; }
+.sp-bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.8125rem; color: var(--sp-muted); }
+.sp-bottom a { color: var(--sp-gold-ink); text-decoration: none; }
+
+.sp-card { width: 100%; max-width: 25rem; }
+.sp-eyebrow { margin: 0 0 0.75rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sp-gold-ink); }
+.sp-card-title { margin: 0; font-family: var(--sp-serif); font-weight: 400; font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.025em; }
+.sp-lead { margin: 0.75rem 0 0; color: var(--sp-muted); }
+
+/* Reset do PatternFly */
+.sp-card.pf-v5-c-login__main, .sp-card { background: none; box-shadow: none; margin: 0; padding: 0; align-self: center; }
+.sp-card .pf-v5-c-login__main-header { display: block; padding: 0 0 1.75rem; border: 0; }
+.sp-card .pf-v5-c-login__main-body, .sp-card .pf-v5-c-login__main-footer { padding: 0; }
+.sp-card .pf-v5-c-login__main-footer-band { background: none; border: 0; padding: 1.25rem 0 0; text-align: center; color: var(--sp-muted); }
+.sp-card .pf-v5-c-form { display: grid; gap: 1.125rem; }
+.sp-card .pf-v5-c-form__group { display: grid; gap: 0.5rem; min-width: 0; }
+.sp-card .pf-v5-c-form__group:not(:has(*)), .sp-card [id^="input-error-container"]:not(:has(*)),
+.sp-card .pf-v5-c-form__helper-text:not(:has(.pf-v5-c-helper-text > *)) { display: none; }
+.sp-card .pf-v5-c-form__group-label { padding: 0; }
+.sp-card .pf-v5-c-form__label, .sp-card .pf-v5-c-form__label-text { font-size: 0.875rem; font-weight: 500; color: var(--sp-ink); }
+.sp-card .pf-v5-c-form__actions { display: block; margin: 0.25rem 0 0; padding: 0; }
+.sp-card .pf-v5-c-form__actions > * { margin: 0; }
+
+.sp-card .pf-v5-c-form-control { display: flex; align-items: center; width: 100%; min-width: 0; height: 3rem; padding: 0 1rem;
+  border: 1px solid var(--sp-line); border-radius: 12px; background: #fff; font-size: 1rem; transition: border-color .2s, box-shadow .2s; }
+.sp-card .pf-v5-c-form-control::before, .sp-card .pf-v5-c-form-control::after { display: none; }
+.sp-card .pf-v5-c-form-control:focus-within { border-color: var(--sp-gold); box-shadow: var(--sp-ring); }
+.sp-card .pf-v5-c-form-control input, .sp-card .pf-v5-c-form-control select { width: 100%; height: 100%; border: 0; outline: 0; background: transparent; padding: 0; font: inherit; color: inherit; }
+.sp-card .pf-v5-c-form-control.pf-m-error { border-color: #8f2f1a; }
+.sp-card .pf-v5-c-form-control.pf-m-readonly { background: #eeeded; border-color: transparent; }
+.sp-card .pf-v5-c-input-group { display: flex; gap: 0.5rem; align-items: stretch; }
+.sp-card .pf-v5-c-input-group__item.pf-m-fill { flex: 1; min-width: 0; }
+.sp-card .pf-v5-c-helper-text__item-text, .sp-card .kc-feedback-text.pf-m-error { color: #8f2f1a; font-size: 0.8125rem; }
+.sp-card a { color: var(--sp-gold-ink); font-weight: 500; text-decoration: none; }
+.sp-card a:hover { text-decoration: underline; }
+.sp-card .pf-v5-c-check { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+.sp-card input[type="checkbox"], .sp-card input[type="radio"] { accent-color: var(--sp-gold-ink); }
+
+/* Botões como os do site: cantos de 14px, o principal dourado com texto preto. */
+.sp-card .pf-v5-c-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3.125rem; padding: 0.5rem 1.5rem;
+  border-radius: 14px; border: 1.5px solid transparent; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; transition: all .4s var(--sp-ease); }
+.sp-card .pf-v5-c-button::before, .sp-card .pf-v5-c-button::after { display: none; }
+.sp-card .pf-v5-c-button:focus-visible { outline: 0; box-shadow: var(--sp-ring); }
+.sp-card .pf-v5-c-button.pf-m-block { width: 100%; }
+.sp-card .pf-v5-c-button.pf-m-primary { background: var(--sp-gold); color: #000; }
+.sp-card .pf-v5-c-button.pf-m-primary:hover { background: var(--sp-gold-light); transform: translateY(-1px); }
+.sp-card .pf-v5-c-button.pf-m-secondary, .sp-card .pf-v5-c-button.pf-m-tertiary, .sp-card .pf-v5-c-button.pf-m-control { background: #fff; color: var(--sp-ink); border-color: var(--sp-line); font-weight: 500; }
+.sp-card .pf-v5-c-button.pf-m-secondary:hover, .sp-card .pf-v5-c-button.pf-m-tertiary:hover, .sp-card .pf-v5-c-button.pf-m-control:hover { border-color: var(--sp-gold); }
+.sp-card .pf-v5-c-button.pf-m-control { width: 3.125rem; padding: 0; border-radius: 12px; }
+.sp-card button[name="segundoFator"] { display: block; white-space: normal; line-height: 1.4; }
+.sp-card #kc-social-providers ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.625rem; }
+.sp-card #kc-social-providers img, .sp-card #kc-social-providers svg { width: 1.125rem; height: 1.125rem; }
+.sp-card #kc-social-providers h2 { font-size: 0.8125rem; font-weight: 500; color: var(--sp-muted); text-align: center; }
+
+.sp-alert { margin-bottom: 1.125rem; padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.875rem; border: 1px solid var(--sp-line); background: #fff; }
+.sp-alert-error { color: #8f2f1a; border-color: rgba(143, 47, 26, 0.35); }
+.sp-alert-success { border-color: rgba(31, 143, 95, 0.4); }
+
+/* Painel escuro, como a entrada do site. */
+.sp-right { display: none; position: sticky; top: 0.75rem; align-self: start; height: calc(100vh - 1.5rem); overflow: hidden; background: var(--sp-night); color: #fff; margin: 0.75rem 0.75rem 0.75rem 0; border-radius: 20px; }
+@media (min-width: 1024px) { .sp-right { display: flex; } }
+.sp-right-content { display: flex; flex-direction: column; justify-content: center; width: 100%; min-height: 0; padding: clamp(1.5rem, 5vh, 3.5rem) 3.5rem; }
+.sp-right .sp-eyebrow { color: var(--sp-gold); }
+.sp-headline { margin: 0; max-width: 36rem; font-family: var(--sp-serif); font-size: clamp(2.25rem, 3.6vw, 3.75rem); line-height: 1.05; letter-spacing: -0.025em; }
+.sp-globe { display: block; width: 100%; min-height: 0; max-height: 40vh; object-fit: cover; margin: clamp(1rem, 3vh, 2rem) 0; border-radius: 14px; }
+.sp-proofs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.5rem; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; color: rgba(255, 255, 255, 0.82); }
+.sp-proofs li { padding-top: 0.75rem; border-top: 1px solid rgba(201, 168, 76, 0.45); }
+
+.sp-card .kc-login-tooltip .kc-tooltip-text { top: auto; bottom: calc(100% + 0.5rem); left: auto; right: 0; min-width: 0; white-space: nowrap; padding: 0.375rem 0.625rem; border-radius: 8px; background: var(--sp-night); font-size: 0.75rem; }
+.sp-card .kc-login-tooltip .kc-tooltip-text::after { display: none; }
+
+/* Páginas do tema base (códigos de recuperação): o texto só para leitores de ecrã e as ações em forma de ligação. */
+.oscar-login .pf-screen-reader, .oscar-login .pf-v5-screen-reader, .oscar-login .pf-v5-u-screen-reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sp-card .pf-v5-c-button.pf-m-link { color: var(--sp-gold-ink); min-height: 2.5rem; padding: 0 0.5rem; background: none; }
